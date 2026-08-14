@@ -1,8 +1,7 @@
 import { useState } from "react";
-import ToolLayout from "../components/ToolLayout";
+import ToolLayout from "./Components/ToolLayout";
 
-// Represent an IPv4 address as a single 32-bit integer so the math
-// (masking, network/broadcast, ranges) is just bitwise operations.
+ 
 function ipToInt(ip) {
   const parts = ip.split(".").map(Number);
   if (parts.length !== 4 || parts.some((p) => Number.isNaN(p) || p < 0 || p > 255)) {
