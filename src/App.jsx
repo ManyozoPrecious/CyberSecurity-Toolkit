@@ -1,15 +1,15 @@
 import { useState } from "react";
-import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
-import ToolCard from "./components/ToolCard";
+import Navbar from "./Components/Navbar.jsx";
+import Sidebar from "./Components/Sidebar.jsx";
+import ToolCard from "./Components/ToolCard.jsx";
 import { tools } from "./Data/tools";
 
-import PasswordChecker from "./Tools/PasswordChecker";
-import HashGenerator from "./Tools/HashGenerator";
-import Base64Tool from "./Tools/Base64Tool";
-import JWTDecoder from "./Tools/JWTDecoder";
-import JsonFormatter from "./Tools/JsonFormatter";
-import SubnetCalculator from "./Tools/SubnetCalculator";
+import PasswordChecker from "./Tools/PasswordChecker.jsx";
+import HashGenerator from "./Tools/HashGenerator.jsx";
+import Base64Tool from "./Tools/Base64Tool.jsx";
+import JWTDecoder from "./Tools/JWTDecoder.jsx";
+import JsonFormatter from "./Tools/JsonFormatter.jsx";
+import SubnetCalculator from "./Tools/SubnetCalculator.jsx";
 
 // Maps a tool's id (from data/tools.js) to the component that renders it.
 // Adding tool #7 means: one entry in data/tools.js, one file in /tools,
