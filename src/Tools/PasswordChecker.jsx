@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ToolLayout from "../components/ToolLayout";
+import ToolLayout from "./Components/ToolLayout";
 
 const rules = [
   { label: "At least 8 characters", test: (pw) => pw.length >= 8 },

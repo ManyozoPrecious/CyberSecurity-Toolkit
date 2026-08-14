@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ToolLayout from "../components/ToolLayout";
+import ToolLayout from "./Components/ToolLayout";
 
 function base64UrlDecode(segment) {
   const padded = segment
