@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Navbar from "./Components/Navbar";
-import Sidebar from "./Components/Sidebar";
-import ToolCard from "./Components/ToolCard";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import ToolCard from "./components/ToolCard";
 import { tools } from "./Data/tools";
 
 import PasswordChecker from "./Tools/PasswordChecker";

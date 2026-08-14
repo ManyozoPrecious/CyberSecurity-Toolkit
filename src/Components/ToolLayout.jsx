@@ -1,7 +1,4 @@
-// Every tool page needs the same shell: a mono "tag" label, a title,
-// an optional description, and a content area. Rather than repeat that
-// markup in all six tool files, each tool just renders <ToolLayout>
-// and drops its own interactive card inside as children.
+ 
 function ToolLayout({ tag, title, description, children }) {
   return (
     <main className="min-h-[calc(100vh-73px)] flex-1 bg-black px-6 py-10 text-white">
