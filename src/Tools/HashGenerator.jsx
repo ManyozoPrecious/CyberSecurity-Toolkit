@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import ToolLayout from "./Components/ToolLayout";
+import ToolLayout from "../Components/ToolLayout";
 
 const algorithms = ["SHA-1", "SHA-256", "SHA-384", "SHA-512"];
 

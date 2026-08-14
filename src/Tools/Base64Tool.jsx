@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ToolLayout from "./Components/ToolLayout";
+import ToolLayout from "../Components/ToolLayout";
 
 // btoa/atob only handle Latin1, so text is routed through encodeURIComponent
 // first -- this is the standard trick for making them Unicode-safe.

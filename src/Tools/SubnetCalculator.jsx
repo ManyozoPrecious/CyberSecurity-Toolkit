@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ToolLayout from "./Components/ToolLayout";
+import ToolLayout from "../Components/ToolLayout";
 
  
 function ipToInt(ip) {
