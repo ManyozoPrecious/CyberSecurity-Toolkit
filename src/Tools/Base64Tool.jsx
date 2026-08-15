@@ -1,8 +1,6 @@
 import { useState } from "react";
-import ToolLayout from "../Components/ToolLayout";
+import ToolLayout from "../components/ToolLayout";
 
-// btoa/atob only handle Latin1, so text is routed through encodeURIComponent
-// first -- this is the standard trick for making them Unicode-safe.
 function encode(str) {
   try {
     return btoa(unescape(encodeURIComponent(str)));
@@ -32,7 +30,7 @@ function Base64Tool() {
       title="Base64 Encoder / Decoder"
       description="Convert text to and from Base64, entirely in your browser."
     >
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm backdrop-blur-md transition-colors dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
         <div className="mb-4 flex gap-2">
           {["encode", "decode"].map((m) => (
             <button
@@ -40,8 +38,8 @@ function Base64Tool() {
               onClick={() => setMode(m)}
               className={`rounded-full border px-4 py-1.5 text-xs font-mono capitalize transition ${
                 mode === m
-                  ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-300"
-                  : "border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
+                  ? "border-cyan-500/50 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/50 dark:bg-cyan-400/10 dark:text-cyan-300"
+                  : "border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-900 dark:border-white/10 dark:text-gray-400 dark:hover:border-white/20 dark:hover:text-white"
               }`}
             >
               {m}
@@ -49,7 +47,7 @@ function Base64Tool() {
           ))}
         </div>
 
-        <label className="mb-2 block text-sm text-gray-400">
+        <label className="mb-2 block text-sm text-slate-500 dark:text-gray-400">
           {mode === "encode" ? "Plain text" : "Base64 string"}
         </label>
         <textarea
@@ -59,15 +57,15 @@ function Base64Tool() {
           placeholder={
             mode === "encode" ? "Type text to encode..." : "Paste Base64 to decode..."
           }
-          className="w-full resize-none rounded-lg border border-white/10 bg-black/40 px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-cyan-400/50"
+          className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-sm text-slate-900 outline-none transition focus:border-cyan-500/50 dark:border-white/10 dark:bg-black/40 dark:text-white dark:focus:border-cyan-400/50"
         />
 
-        <label className="mb-2 mt-6 block text-sm text-gray-400">Result</label>
+        <label className="mb-2 mt-6 block text-sm text-slate-500 dark:text-gray-400">Result</label>
         <p
           className={`break-all rounded-lg border px-4 py-3 font-mono text-sm ${
             isError
-              ? "border-red-500/30 bg-red-500/5 text-red-400"
-              : "border-white/10 bg-black/40 text-green-400"
+              ? "border-red-300 bg-red-50 text-red-600 dark:border-red-500/30 dark:bg-red-500/5 dark:text-red-400"
+              : "border-slate-200 bg-slate-50 text-green-600 dark:border-white/10 dark:bg-black/40 dark:text-green-400"
           }`}
         >
           {isError ? "Invalid Base64 input" : output || "—"}

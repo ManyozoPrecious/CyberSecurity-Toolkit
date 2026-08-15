@@ -1,7 +1,6 @@
 import { useState } from "react";
-import ToolLayout from "../Components/ToolLayout";
+import ToolLayout from "../components/ToolLayout";
 
- 
 function ipToInt(ip) {
   const parts = ip.split(".").map(Number);
   if (parts.length !== 4 || parts.some((p) => Number.isNaN(p) || p < 0 || p > 255)) {
@@ -46,32 +45,32 @@ function SubnetCalculator() {
       title="IP / Subnet Calculator"
       description="Calculate network, broadcast, and usable host range for an IPv4 CIDR block."
     >
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm backdrop-blur-md transition-colors dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
         <div className="flex flex-wrap gap-4">
           <div className="min-w-[10rem] flex-1">
-            <label className="mb-2 block text-sm text-gray-400">IP address</label>
+            <label className="mb-2 block text-sm text-slate-500 dark:text-gray-400">IP address</label>
             <input
               value={ip}
               onChange={(e) => setIp(e.target.value)}
               placeholder="192.168.1.10"
-              className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-cyan-400/50"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-sm text-slate-900 outline-none transition focus:border-cyan-500/50 dark:border-white/10 dark:bg-black/40 dark:text-white dark:focus:border-cyan-400/50"
             />
           </div>
           <div className="w-28">
-            <label className="mb-2 block text-sm text-gray-400">Prefix (/)</label>
+            <label className="mb-2 block text-sm text-slate-500 dark:text-gray-400">Prefix (/)</label>
             <input
               type="number"
               min={0}
               max={32}
               value={prefix}
               onChange={(e) => setPrefix(Number(e.target.value))}
-              className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-cyan-400/50"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-sm text-slate-900 outline-none transition focus:border-cyan-500/50 dark:border-white/10 dark:bg-black/40 dark:text-white dark:focus:border-cyan-400/50"
             />
           </div>
         </div>
 
         {!valid && ip.length > 0 && (
-          <p className="mt-4 text-sm text-red-400">
+          <p className="mt-4 text-sm text-red-600 dark:text-red-400">
             Enter a valid IPv4 address and a prefix between 0 and 32.
           </p>
         )}
@@ -86,9 +85,12 @@ function SubnetCalculator() {
               ["Last host", result.lastHost],
               ["Usable hosts", result.usableHosts.toLocaleString()],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-white/10 bg-black/40 p-3">
-                <dt className="text-xs text-gray-500">{label}</dt>
-                <dd className="mt-1 font-mono text-cyan-300">{value}</dd>
+              <div
+                key={label}
+                className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-black/40"
+              >
+                <dt className="text-xs text-slate-400 dark:text-gray-500">{label}</dt>
+                <dd className="mt-1 font-mono text-cyan-700 dark:text-cyan-300">{value}</dd>
               </div>
             ))}
           </dl>
