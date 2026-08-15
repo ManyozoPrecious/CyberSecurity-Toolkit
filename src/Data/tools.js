@@ -8,36 +8,36 @@ export const tools = [
     id: "password",
     name: "Password Strength",
     description: "Analyze password strength against common security rules.",
-    icon: "🛡️", // protection / defense
+    icon: "🛡️", 
   },
   {
     id: "hash",
     name: "Hash Generator",
     description: "Generate SHA-1/256/384/512 digests from text.",
-    icon: "🧬", // a unique digital "fingerprint" of the input
+    icon: "🧬",  
   },
   {
     id: "base64",
     name: "Base64",
     description: "Encode and decode Base64 strings.",
-    icon: "🔤", // text/encoding transformation
+    icon: "🔤",  
   },
   {
     id: "jwt",
     name: "JWT Decoder",
     description: "Decode a JWT's header and payload.",
-    icon: "🪪", // a token is essentially an identity card
+    icon: "🪪", 
   },
   {
     id: "json",
     name: "JSON Formatter",
     description: "Validate and pretty-print raw JSON.",
-    icon: "{}", // literally what JSON looks like
+    icon: "{}",  
   },
   {
     id: "subnet",
     name: "IP / Subnet",
     description: "Calculate network, broadcast, and host range for a CIDR block.",
-    icon: "🌐", // networking
+    icon: "🌐",  
   },
 ];
